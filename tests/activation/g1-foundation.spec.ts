@@ -20,6 +20,9 @@ const migration = text(
 const contractNameMigration = text(
   "packages/database/prisma/migrations/202608040001_g1_contract_constraint_names/migration.sql"
 );
+const preparingStatusMigration = text(
+  "packages/database/prisma/migrations/202608240001_g1_demo_generation_preparing_status/migration.sql"
+);
 const worker = text("apps/worker/src/main.ts");
 const compose = text("compose.yaml");
 const openapi = text("openapi/fleet-operations-control-tower-demo-r1.openapi.yaml");
@@ -201,6 +204,14 @@ describe("G1_FOUNDATION — 26 activation tests", () => {
       'RENAME TO "uq_demo_reset_running"'
     );
     expect(migration).toContain("WHERE \"status\" IN ('REQUESTED','RUNNING','RECOVERING')");
+    const publishedGenerationConstraint = migration.match(
+      /CONSTRAINT "ck_demo_generation_status"[^\n]+/
+    )?.[0];
+    expect(publishedGenerationConstraint).toBeDefined();
+    expect(publishedGenerationConstraint).not.toContain("PREPARING");
+    expect(preparingStatusMigration).toContain('DROP CONSTRAINT "ck_demo_generation_status"');
+    expect(preparingStatusMigration).toContain('ADD CONSTRAINT "ck_demo_generation_status"');
+    expect(preparingStatusMigration).toContain("'CREATED','PREPARING','ACTIVE','RETIRED','FAILED'");
   });
 
   it("TST-DATA-RESET-002", () => {

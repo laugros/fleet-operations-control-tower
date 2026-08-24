@@ -24,7 +24,7 @@ try {
       FROM pg_constraint c
       JOIN pg_class rel ON rel.oid = c.conrelid
       JOIN pg_namespace n ON n.oid = rel.relnamespace
-     WHERE c.conname IN ('pk_user_role', 'fk_user_customer_scope_customer')
+     WHERE c.conname IN ('ck_demo_generation_status', 'pk_user_role', 'fk_user_customer_scope_customer')
      ORDER BY c.conname
   `);
 
@@ -57,6 +57,7 @@ try {
   const pk = constraints.find((row) => row.name === "pk_user_role");
   const fk = constraints.find((row) => row.name === "fk_user_customer_scope_customer");
   const activeIndex = indexes[0];
+  const generationStatus = constraints.find((row) => row.name === "ck_demo_generation_status");
   const errors: string[] = [];
   const expectedPredicate = "(status = ANY (ARRAY['REQUESTED'::text, 'RUNNING'::text, 'RECOVERING'::text]))";
   const expectedIndexDefinition = "CREATE UNIQUE INDEX uq_demo_reset_running ON public.demo_reset_execution USING btree ((1)) WHERE (status = ANY (ARRAY['REQUESTED'::text, 'RUNNING'::text, 'RECOVERING'::text]))";
@@ -68,11 +69,14 @@ try {
     errors.push(`fk_user_customer_scope_customer has unexpected definition: ${JSON.stringify(fk)}`);
   }
   if (!activeIndex || activeIndex.schema_name !== "public" || activeIndex.table_name !== "demo_reset_execution" || !activeIndex.is_unique || activeIndex.access_method !== "btree" || activeIndex.indexed_expression !== "1" || activeIndex.predicate !== expectedPredicate || activeIndex.definition !== expectedIndexDefinition) {
+  if (!generationStatus || generationStatus.schema_name !== "public" || generationStatus.table_name !== "demo_generation" || generationStatus.type !== "c" || generationStatus.definition !== "CHECK ((status = ANY (ARRAY['CREATED'::text, 'PREPARING'::text, 'ACTIVE'::text, 'RETIRED'::text, 'FAILED'::text])))") {
+    errors.push(`ck_demo_generation_status has unexpected definition: ${JSON.stringify(generationStatus)}`);
+  }
     errors.push(`uq_demo_reset_running has unexpected definition: ${JSON.stringify(activeIndex)}`);
   }
   if (errors.length > 0) throw new Error(errors.join("\n"));
 
-  console.log("Verified G1 constraint names and definitions: pk_user_role, fk_user_customer_scope_customer, uq_demo_reset_running");
+  console.log("Verified G1 constraint names and definitions: ck_demo_generation_status, pk_user_role, fk_user_customer_scope_customer, uq_demo_reset_running");
 } finally {
   await client.end();
 }
