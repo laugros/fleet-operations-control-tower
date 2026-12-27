@@ -1,0 +1,55 @@
+# Decisão formal sobre a integridade da candidata v5. Merge e G2-G6 seguem bloqueados.
+document_type: FORMAL_INTEGRITY_ROOT_DECISION
+status: APPROVED
+normative: true
+release: DEMO-R1
+baseline_version: 2.1.4
+review_id: R10
+pull_request_reference: 1
+issue_id: PR1-BLK-005
+decision:
+  outcome: RATIFY_V5_INTEGRITY_ROOT
+  approval: EXPLICIT_REQUESTER_APPROVAL
+  decided_at_utc: 2026-12-27T17:58:36.707Z
+  recorded_by_git_author: Leandro Rosendo
+  basis: Parecer e evidências da revisão técnica independente R10.
+  scope: Ratificação dos bytes da raiz v5 identificados abaixo.
+authority:
+  effective: true
+  ratified: true
+  merge_authorized: false
+  authorizes_g2_to_g6: false
+  renews_r7: false
+  blocker_disposition: CLOSED_FOR_V5
+technical_subject:
+  candidate_revision: 5
+  candidate_status_at_review: PENDING_FINAL_REVIEW
+  candidate_path: baseline/candidates/demo-r1-v2.1.4-g1-correction-integrity-root-v5.yaml
+  reviewed_commit_sha: b1c9067da220ef695c5b584fdd0804d6fdffd742
+  reviewed_tree_sha: f0f5450c1e35a45a9da2989cba0236fe3ceafce6
+  base_commit_sha: 880e2f202014f8a9f17f58657ccf49e45541f796
+  candidate_sha256: 948307f40b2fc54ae32f3f01d88fc3968aabc2c740ed369f55599692abb10500
+  protected_set_sha256: 620c27a08c15b2978b1a955d47b0b070fc18991806e7e5bfd2d20df50a62d084
+  protected_artifacts: 48
+supporting_review:
+  review_commit_sha: 485fc0de951f0e2e062c097d1a8daeaf0858edcf
+  report:
+    path: reviews/history/47-demo-r1-v2.1.4-r10-independent-review.md
+    sha256: aa33886e18c6d8e56c1a539a7796ab8aa20b42cd688679401314d03880177cc3
+  evidence:
+    path: reviews/history/demo-r1-v2.1.4-r10-independent-review-evidence.json
+    sha256: daf04f78674cb3fcb5e4ed31746f2c198e4e71204cd2bec6cca0cb3b23bdf787
+  technical_verdict: READY FOR FORMAL RATIFICATION
+  merge_verdict: NOT READY FOR MERGE
+  r9_blk_001: RESOLVED_TECHNICALLY
+  contracts_passed: 26
+  assertions_executed: 133
+  static_tests_passed: 51
+  execution_note: As duas primeiras tentativas atingiram o limite de 120 segundos do demo:up. A terceira passou com COMPOSE_BAKE=false, com o mesmo comando, o mesmo limite e um volume novo.
+applicable_process:
+  policy: policies/demo-r1-implementation-authorization-policy.yaml
+  current_authorization: baseline/demo-r1-implementation-authorization.yaml
+  existing_decision: reviews/demo-r1-v2.1.4-final-review-decision.yaml
+  source_of_authority: REPOSITORY_EMBEDDED_DECISION
+  candidate_record_preserved: true
+  post_assembly_integrity_verification_required: true
