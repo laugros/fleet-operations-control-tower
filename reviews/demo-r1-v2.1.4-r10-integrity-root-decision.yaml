@@ -1,4 +1,4 @@
-# Decisão formal sobre a integridade da candidata v5. Merge e G2-G6 seguem bloqueados.
+# Decisão formal da v5 e autorização de merge do PR #1 restrita a G1.
 document_type: FORMAL_INTEGRITY_ROOT_DECISION
 status: APPROVED
 normative: true
@@ -17,7 +17,7 @@ decision:
 authority:
   effective: true
   ratified: true
-  merge_authorized: false
+  merge_authorized: true
   authorizes_g2_to_g6: false
   renews_r7: false
   blocker_disposition: CLOSED_FOR_V5
@@ -53,3 +53,18 @@ applicable_process:
   source_of_authority: REPOSITORY_EMBEDDED_DECISION
   candidate_record_preserved: true
   post_assembly_integrity_verification_required: true
+merge_authorization:
+  outcome: AUTHORIZE_PR_MERGE_FOR_G1_ONLY
+  approval: EXPLICIT_REQUESTER_APPROVAL
+  approved_at_utc: 2026-12-27T18:33:47.669Z
+  recorded_by_git_author: Leandro Rosendo
+  repository: laugros/fleet-operations-control-tower
+  pull_request: 1
+  head_branch: codex/g1-runner-contract-corrections
+  base_branch: main
+  approved_base_commit_sha: 880e2f202014f8a9f17f58657ccf49e45541f796
+  authorized_parent_commit_sha: 3e80841cb863b71ae2871072a60be67b1d6d1afd
+  authorized_gate: G1_FOUNDATION
+  authorized_delta_from_parent:
+    - reviews/demo-r1-v2.1.4-r10-integrity-root-decision.yaml
+  merge_execution_status_at_recording: NOT_EXECUTED
