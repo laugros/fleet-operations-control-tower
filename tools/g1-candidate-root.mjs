@@ -12,11 +12,12 @@ import { fileURLToPath } from "node:url";
 import Ajv2020 from "ajv/dist/2020.js";
 import { parse, stringify } from "yaml";
 
-export const CANDIDATE_ROOT_PATH = "baseline/candidates/demo-r1-v2.1.4-g1-correction-integrity-root-v3.yaml";
+export const CANDIDATE_ROOT_PATH = "baseline/candidates/demo-r1-v2.1.4-g1-correction-integrity-root-v5.yaml";
 export const CANDIDATE_ROOT_SCHEMA_PATH = "baseline/demo-r1-g1-correction-integrity-root.schema.json";
 
 const protectedArtifacts = [
   [".env.example", "CONFIGURATION"],
+  [".gitattributes", "CONFIGURATION"],
   ["README.md", "DOCUMENTATION"],
   ["apps/api/src/demo/demo.service.ts", "G1_FUNCTIONAL"],
   [CANDIDATE_ROOT_SCHEMA_PATH, "ROOT_SCHEMA"],
@@ -29,14 +30,18 @@ const protectedArtifacts = [
   ["packages/database/prisma/migrations/202608020001_g1_foundation/migration.sql", "DATABASE"],
   ["packages/database/prisma/migrations/202608040001_g1_contract_constraint_names/migration.sql", "DATABASE"],
   ["packages/database/scripts/verify-g1-constraint-names.mts", "DATABASE"],
+  ["packages/database/prisma/migrations/202608240001_g1_demo_generation_preparing_status/migration.sql", "DATABASE"],
   ["pnpm-lock.yaml", "CONFIGURATION"],
   ["reviews/history/44-demo-r1-v2.1.4-g1-contract-corrections.md", "EVIDENCE"],
   ["reviews/history/45-demo-r1-v2.1.4-final-independent-review.md", "EVIDENCE"],
   ["reviews/history/demo-r1-v2.1.4-final-independent-review-evidence.json", "EVIDENCE"],
   ["reviews/history/demo-r1-v2.1.4-g1-contract-correction-evidence.json", "EVIDENCE"],
+  ["reviews/history/46-demo-r1-v2.1.4-r9-independent-review.md", "EVIDENCE"],
+  ["reviews/history/demo-r1-v2.1.4-r9-independent-review-evidence.json", "EVIDENCE"],
   ["tests/activation/g1-assembly-mutations.spec.ts", "TEST"],
   ["tests/activation/g1-assertion-coverage.spec.ts", "TEST"],
   ["tests/activation/g1-foundation.spec.ts", "TEST"],
+  ["tests/migrations/g1-upgrade-path.mts", "TEST"],
   ["tests/activation/g1-runner-evidence.spec.ts", "TEST"],
   ["tests/runtime/g1-assertion-coverage.mts", "RUNNER"],
   ["tests/runtime/g1-contract-runner.mts", "RUNNER"],
@@ -73,10 +78,10 @@ export const POST_REVIEW_PATH_ALLOWLIST = [
   "baseline/demo-r1-implementation-authorization.yaml",
   "policies/demo-r1-implementation-authorization-policy.schema.json",
   "policies/demo-r1-implementation-authorization-policy.yaml",
-  "reviews/demo-r1-v2.1.4-r9-integrity-root-decision.schema.json",
-  "reviews/demo-r1-v2.1.4-r9-integrity-root-decision.yaml",
-  "reviews/history/46-demo-r1-v2.1.4-r9-independent-review.md",
-  "reviews/history/demo-r1-v2.1.4-r9-independent-review-evidence.json"
+  "reviews/demo-r1-v2.1.4-r10-integrity-root-decision.schema.json",
+  "reviews/demo-r1-v2.1.4-r10-integrity-root-decision.yaml",
+  "reviews/history/47-demo-r1-v2.1.4-r10-independent-review.md",
+  "reviews/history/demo-r1-v2.1.4-r10-independent-review-evidence.json"
 ].sort(compareText);
 
 function compareText(a, b) {
@@ -190,7 +195,7 @@ export function createCandidateRoot(repositoryRoot = process.cwd()) {
   const artifacts = computeProtectedArtifacts(repositoryRoot);
   const document = {
     root_format_version: "1.0.0",
-    candidate_revision: 3,
+    candidate_revision: 5,
     release: "DEMO-R1",
     baseline_version: "2.1.4",
     status: "PENDING_FINAL_REVIEW",

@@ -20,7 +20,10 @@ const recomputeBaselineTool = resolve(repositoryRoot, "tools/recompute-baseline-
 const recomputeTool = resolve(repositoryRoot, "tools/recompute-g1-hashes.mjs");
 const verifierTool = resolve(repositoryRoot, "tools/verify-g1-assembly.mjs");
 const candidateRootTool = resolve(repositoryRoot, "tools/g1-candidate-root.mjs");
-const candidateRootPath = "baseline/candidates/demo-r1-v2.1.4-g1-correction-integrity-root-v3.yaml";
+const candidateRootPath = "baseline/candidates/demo-r1-v2.1.4-g1-correction-integrity-root-v5.yaml";
+const candidatePaths = [1, 2, 3, 4, 5].map(
+  (revision) => `baseline/candidates/demo-r1-v2.1.4-g1-correction-integrity-root-v${revision}.yaml`
+);
 
 function copyRepository(): string {
   const target = mkdtempSync(join(tmpdir(), "fotc-g1-mutation-"));
@@ -29,7 +32,7 @@ function copyRepository(): string {
     "SHA256SUMS.txt",
     "baseline/demo-r1-baseline-manifest.yaml",
     "baseline/demo-r1-g1-correction-integrity-root.schema.json",
-    candidateRootPath
+    ...candidatePaths
   ]);
   for (const line of checksums.trim().split(/\r?\n/)) {
     const [, path] = line.split(/\s{2}/);
@@ -87,8 +90,8 @@ function verifyCandidate(root: string) {
   });
 }
 
-function candidateDigest(root: string): string {
-  return createHash("sha256").update(readFileSync(join(root, candidateRootPath))).digest("hex");
+function candidateDigest(root: string, path = candidateRootPath): string {
+  return createHash("sha256").update(readFileSync(join(root, path))).digest("hex");
 }
 
 function appendMutation(root: string, path: string): void {
@@ -177,7 +180,7 @@ describe("G1 assembly mutation rejection", () => {
   it("keeps every candidate-root byte unchanged across assembly and recomposition", () => {
     const mutatedRoot = copyRepository();
     try {
-      const before = candidateDigest(mutatedRoot);
+      const before = candidatePaths.map((path) => candidateDigest(mutatedRoot, path));
       const assembly = spawnSync(process.execPath, [assemblyTool], {
         cwd: mutatedRoot,
         encoding: "utf8"
@@ -193,7 +196,7 @@ describe("G1 assembly mutation rejection", () => {
         encoding: "utf8"
       });
       expect(recomputeBaseline.status, recomputeBaseline.stderr || recomputeBaseline.stdout).toBe(0);
-      expect(candidateDigest(mutatedRoot)).toBe(before);
+      expect(candidatePaths.map((path) => candidateDigest(mutatedRoot, path))).toEqual(before);
       const verification = verify(mutatedRoot);
       expect(verification.status, verification.stderr || verification.stdout).toBe(0);
       expect(verification.stdout).toContain("PASS_CANDIDATE_MATCH_PENDING_RATIFICATION");
@@ -203,22 +206,48 @@ describe("G1 assembly mutation rejection", () => {
   }, 60_000);
 
   it.each([
+    ["Git checkout attributes", ".gitattributes"],
     ["normative fixture", "tests/spec/demo-r1-resolved-seeds.json"],
     ["G1 executable behavior", "apps/api/src/demo/demo.service.ts"],
-    ["G1 migration", "packages/database/prisma/migrations/202608020001_g1_foundation/migration.sql"],
+    ["published G1 migration", "packages/database/prisma/migrations/202608020001_g1_foundation/migration.sql"],
+    ["corrective G1 migration", "packages/database/prisma/migrations/202608240001_g1_demo_generation_preparing_status/migration.sql"],
+    ["migration upgrade test", "tests/migrations/g1-upgrade-path.mts"],
     ["runtime runner", "tests/runtime/g1-contract-runner.mts"],
     ["assembly verifier", "tools/verify-g1-assembly.mjs"],
+    ["hash recomposition tool", "tools/recompute-g1-hashes.mjs"],
     ["package scripts", "package.json"],
     ["dependency lock", "pnpm-lock.yaml"],
     ["R8 report", "reviews/history/45-demo-r1-v2.1.4-final-independent-review.md"],
-    ["R8 evidence", "reviews/history/demo-r1-v2.1.4-final-independent-review-evidence.json"]
+    ["R8 evidence", "reviews/history/demo-r1-v2.1.4-final-independent-review-evidence.json"],
+    ["R9 report", "reviews/history/46-demo-r1-v2.1.4-r9-independent-review.md"],
+    ["R9 evidence", "reviews/history/demo-r1-v2.1.4-r9-independent-review-evidence.json"]
   ])("rejects an independent mutation of %s", (_label, path) => {
     const mutatedRoot = copyRepository();
     try {
       appendMutation(mutatedRoot, path);
+      const recompute = spawnSync(process.execPath, [recomputeTool], {
+        cwd: mutatedRoot,
+        encoding: "utf8"
+      });
+      expect(recompute.status, recompute.stderr || recompute.stdout).toBe(0);
       const verification = verifyCandidate(mutatedRoot);
       expect(verification.status, `${path} mutation must be rejected`).not.toBe(0);
-      expect(`${verification.stdout}\n${verification.stderr}`).toContain(`CANDIDATE_ROOT_MISMATCH: ${path}`);
+      expect(`${verification.stdout}\n${verification.stderr}`).toContain("CANDIDATE_ROOT_MISMATCH:");
+    } finally {
+      rmSync(mutatedRoot, { recursive: true, force: true });
+    }
+  }, 30_000);
+
+  it("rejects removal of the corrective migration", () => {
+    const mutatedRoot = copyRepository();
+    const path = "packages/database/prisma/migrations/202608240001_g1_demo_generation_preparing_status/migration.sql";
+    try {
+      rmSync(join(mutatedRoot, path));
+      const verification = verifyCandidate(mutatedRoot);
+      expect(verification.status, "corrective migration removal must be rejected").not.toBe(0);
+      expect(`${verification.stdout}\n${verification.stderr}`).toContain(
+        `CANDIDATE_ROOT_PROTECTED_FILE_MISSING: ${path}`
+      );
     } finally {
       rmSync(mutatedRoot, { recursive: true, force: true });
     }

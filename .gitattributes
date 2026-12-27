@@ -1,0 +1,2 @@
+# Integrity manifests hash raw bytes. Use LF in every text checkout.
+* text=auto eol=lf

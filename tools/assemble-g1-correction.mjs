@@ -1,13 +1,13 @@
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { dirname, resolve } from "node:path";
 import { parse } from "yaml";
 
 const root = process.cwd();
-const candidateRootPath = resolve(root, "baseline/candidates/demo-r1-v2.1.4-g1-correction-integrity-root-v3.yaml");
+const candidateDirectory = resolve(root, "baseline/candidates");
 
 function writeMutableFile(path, contents) {
-  if (resolve(path) === candidateRootPath) throw new Error("CANDIDATE_ROOT_WRITE_FORBIDDEN");
+  if (dirname(resolve(path)) === candidateDirectory) throw new Error("CANDIDATE_ROOT_WRITE_FORBIDDEN");
   writeFileSync(path, contents);
 }
 

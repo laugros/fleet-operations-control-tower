@@ -21,7 +21,7 @@
       "const": "1.0.0"
     },
     "candidate_revision": {
-      "const": 3
+      "const": 5
     },
     "release": {
       "const": "DEMO-R1"
@@ -112,8 +112,8 @@
     },
     "protected_artifacts": {
       "type": "array",
-      "minItems": 43,
-      "maxItems": 43,
+      "minItems": 48,
+      "maxItems": 48,
       "items": {
         "type": "object",
         "additionalProperties": false,
