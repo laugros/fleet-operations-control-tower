@@ -1,0 +1,26 @@
+decision_date: "2026-12-28"
+repository: laugros/fleet-operations-control-tower
+pull_request: 2
+approval: EXPLICIT_REQUESTER_APPROVAL
+outcome: AUTHORIZE_PR_MERGE_FOR_G1_CLOSURE_ONLY
+merge_authorized: true
+authorized_gate: G1_FOUNDATION
+scope: Encerramento documental de G1 com as evidências pós-merge e o parecer independente.
+base_branch: main
+base_commit_sha: 7ede8e8c5f7dac3c0a0bfcb721998780bcafebcf
+head_branch: codex/g1-post-merge-evidence
+evidence_commit_sha: a3a9e8ef5f1ba787a169c200ceab960c17e9c6bd
+authorized_parent_commit_sha: 8e8034cb63970a5c6915a6a186432d4add8aafae
+authorized_delta_from_parent:
+  - reviews/demo-r1-v2.1.4-pr2-g1-closure-authorization.yaml
+evidence_manifest_sha256: d23b8bf927902c576dc792c8c9ef39a83a522e2cfe86f08cae2cc8cb18042abe
+independent_review_sha256: a076fea47ba8ea83e11be014a9c2864f86f9b70dab653828da3840707d7708bd
+merge_execution_status_at_recording: NOT_EXECUTED
+authorizes_g2_to_g6: false
+gate_statuses:
+  G1_FOUNDATION: READY
+  G2_DOMAIN: BLOCKED_BY_PREVIOUS_GATE
+  G3_PROJECTIONS: BLOCKED_BY_PREVIOUS_GATE
+  G4_TIME_COMMUNICATION: BLOCKED_BY_PREVIOUS_GATE
+  G5_EXTERNAL: BLOCKED_BY_PREVIOUS_GATE
+  G6_EXECUTIVE: BLOCKED_BY_PREVIOUS_GATE
