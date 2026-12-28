@@ -1,0 +1,427 @@
+{
+  "attempts": [
+    "demo:up ETIMEDOUT",
+    "port 1025 occupied by delayed first startup",
+    "PASS"
+  ],
+  "commit": "7ede8e8c5f7dac3c0a0bfcb721998780bcafebcf",
+  "tree": "cd984cae506ccd0e2a0378328ac592db6a8b3fed",
+  "command": "pnpm test:g1:contracts",
+  "started": "2026-12-28T09:12:05.2665827-03:00",
+  "verified": "2026-12-28T12:15:27.260Z",
+  "cleanBefore": true,
+  "cleanAfter": true,
+  "log_sha256": "d95f5a26b340113e83145f90f9618d104e3aa558647fbae4453692b0ca3dd812",
+  "result": "PASS",
+  "contracts": 26,
+  "assertions": 133,
+  "gates": {
+    "G1_FOUNDATION": "READY",
+    "G2_DOMAIN": "BLOCKED_BY_PREVIOUS_GATE",
+    "G3_PROJECTIONS": "BLOCKED_BY_PREVIOUS_GATE",
+    "G4_TIME_COMMUNICATION": "BLOCKED_BY_PREVIOUS_GATE",
+    "G5_EXTERNAL": "BLOCKED_BY_PREVIOUS_GATE",
+    "G6_EXECUTIVE": "BLOCKED_BY_PREVIOUS_GATE"
+  },
+  "tests": [
+    {
+      "id": "TST-API-CREATE-DEMO-SESSION-001",
+      "status": "PASS",
+      "declared": 8,
+      "executed": 8,
+      "missing": [],
+      "sha256": "0e5dbd7fe839355231242f7cf0d7160f69eb4155ad620482ddfb0e242b1a8de9",
+      "assertions": [
+        "expected.http_status",
+        "action.operation_id",
+        "expected.response_assertions.conforms_to_openapi_operation",
+        "expected.response_assertions.response_schema_ref",
+        "expected.response_assertions.contains_x_correlation_id",
+        "expected.response_assertions.contains_x_demo_generation_id",
+        "expected.security_assertions[0]",
+        "expected.security_assertions[1]"
+      ]
+    },
+    {
+      "id": "TST-API-DELETE-DEMO-SESSION-001",
+      "status": "PASS",
+      "declared": 8,
+      "executed": 8,
+      "missing": [],
+      "sha256": "211ead6f19d66b5d4c6dd2de86288c802dcc89b517f7d70ac2fe15424d3e1729",
+      "assertions": [
+        "expected.http_status",
+        "action.operation_id",
+        "expected.response_assertions.conforms_to_openapi_operation",
+        "expected.response_assertions.response_schema_ref",
+        "expected.response_assertions.contains_x_correlation_id",
+        "expected.response_assertions.contains_x_demo_generation_id",
+        "expected.security_assertions[0]",
+        "expected.security_assertions[1]"
+      ]
+    },
+    {
+      "id": "TST-API-GET-CURRENT-SESSION-001",
+      "status": "PASS",
+      "declared": 8,
+      "executed": 8,
+      "missing": [],
+      "sha256": "cc8d878c20f7fd6897f2188660cee23f094ca8696863a6978f00e99196d6705f",
+      "assertions": [
+        "expected.http_status",
+        "action.operation_id",
+        "expected.response_assertions.conforms_to_openapi_operation",
+        "expected.response_assertions.response_schema_ref",
+        "expected.response_assertions.contains_x_correlation_id",
+        "expected.response_assertions.contains_x_demo_generation_id",
+        "expected.security_assertions[0]",
+        "expected.security_assertions[1]"
+      ]
+    },
+    {
+      "id": "TST-API-GET-DEMO-RESET-001",
+      "status": "PASS",
+      "declared": 8,
+      "executed": 8,
+      "missing": [],
+      "sha256": "ae7f154c6db0cc19e6ba2fb148235006909e3fa98b07900c2351dd21dad9ccd1",
+      "assertions": [
+        "expected.http_status",
+        "action.operation_id",
+        "expected.response_assertions.conforms_to_openapi_operation",
+        "expected.response_assertions.response_schema_ref",
+        "expected.response_assertions.contains_x_correlation_id",
+        "expected.response_assertions.contains_x_demo_generation_id",
+        "expected.security_assertions[0]",
+        "expected.security_assertions[1]"
+      ]
+    },
+    {
+      "id": "TST-API-GET-DEMO-STATUS-001",
+      "status": "PASS",
+      "declared": 8,
+      "executed": 8,
+      "missing": [],
+      "sha256": "f15fc1104d73153fd5f4022268f13240cd44bfaa956fa0f9cb8e776ecb3e096c",
+      "assertions": [
+        "expected.http_status",
+        "action.operation_id",
+        "expected.response_assertions.conforms_to_openapi_operation",
+        "expected.response_assertions.response_schema_ref",
+        "expected.response_assertions.contains_x_correlation_id",
+        "expected.response_assertions.contains_x_demo_generation_id",
+        "expected.security_assertions[0]",
+        "expected.security_assertions[1]"
+      ]
+    },
+    {
+      "id": "TST-API-GET-LIVENESS-001",
+      "status": "PASS",
+      "declared": 8,
+      "executed": 8,
+      "missing": [],
+      "sha256": "5d24746b1d405ec361db1157276b48983f07fd5e0afd01eeb8e69d101ecbf9ee",
+      "assertions": [
+        "expected.http_status",
+        "action.operation_id",
+        "expected.response_assertions.conforms_to_openapi_operation",
+        "expected.response_assertions.response_schema_ref",
+        "expected.response_assertions.contains_x_correlation_id",
+        "expected.response_assertions.contains_x_demo_generation_id",
+        "expected.security_assertions[0]",
+        "expected.security_assertions[1]"
+      ]
+    },
+    {
+      "id": "TST-API-GET-READINESS-001",
+      "status": "PASS",
+      "declared": 8,
+      "executed": 8,
+      "missing": [],
+      "sha256": "31264f0af4de3a0b2d813185d5d620580e226dc762b200436c58ce6e547d0d73",
+      "assertions": [
+        "expected.http_status",
+        "action.operation_id",
+        "expected.response_assertions.conforms_to_openapi_operation",
+        "expected.response_assertions.response_schema_ref",
+        "expected.response_assertions.contains_x_correlation_id",
+        "expected.response_assertions.contains_x_demo_generation_id",
+        "expected.security_assertions[0]",
+        "expected.security_assertions[1]"
+      ]
+    },
+    {
+      "id": "TST-API-RESET-DEMO-SCENARIO-001",
+      "status": "PASS",
+      "declared": 12,
+      "executed": 12,
+      "missing": [],
+      "sha256": "338e0aada30ef07eef0942c40c252b651c821c656ae16b345a1745cfbdcee3e8",
+      "assertions": [
+        "expected.http_status",
+        "action.operation_id",
+        "expected.response_assertions.conforms_to_openapi_operation",
+        "expected.response_assertions.response_schema_ref",
+        "expected.response_assertions.contains_x_correlation_id",
+        "expected.response_assertions.contains_x_demo_generation_id",
+        "expected.security_assertions[0]",
+        "expected.security_assertions[1]",
+        "expected.events[0]",
+        "expected.event_assertions.schema_version",
+        "expected.event_assertions.demo_generation_id",
+        "expected.event_assertions.aggregate_sequence_equals_resulting_version"
+      ]
+    },
+    {
+      "id": "TST-AUDIT-003",
+      "status": "PASS",
+      "declared": 5,
+      "executed": 5,
+      "missing": [],
+      "sha256": "d2a3c5a080419eb0cd3c4b4c949ea92a80ce921cbf78f58e66504d9e174520c0",
+      "assertions": [
+        "expected.http_status",
+        "action.operation_id",
+        "expected.database_assertions[0]",
+        "expected.database_assertions[1]",
+        "expected.database_assertions[2]"
+      ]
+    },
+    {
+      "id": "TST-AUTH-SESSION-001",
+      "status": "PASS",
+      "declared": 2,
+      "executed": 2,
+      "missing": [],
+      "sha256": "c206af26027da8ba4ae62d1148c0c6d7da6d7efb15243768e696b4747455bde4",
+      "assertions": [
+        "expected.http_status",
+        "action.operation_id"
+      ]
+    },
+    {
+      "id": "TST-AUTH-SESSION-002",
+      "status": "PASS",
+      "declared": 4,
+      "executed": 4,
+      "missing": [],
+      "sha256": "03dd2337a515e4c9618e3fbb535599a140c0429d615fce6b8aa403ecb9bab356",
+      "assertions": [
+        "expected.http_status",
+        "action.operation_id",
+        "expected.security_assertions[0]",
+        "expected.error_code"
+      ]
+    },
+    {
+      "id": "TST-AUTH-SESSION-003",
+      "status": "PASS",
+      "declared": 3,
+      "executed": 3,
+      "missing": [],
+      "sha256": "966833ea7a40d7580c07925d05cf2ea765767155c7836be0a2d1c02df93a852d",
+      "assertions": [
+        "expected.http_status",
+        "action.operation_id",
+        "expected.database_assertions[0]"
+      ]
+    },
+    {
+      "id": "TST-AUTH-SESSION-004",
+      "status": "PASS",
+      "declared": 3,
+      "executed": 3,
+      "missing": [],
+      "sha256": "d55edc78b0a2722726a91bf03c7cff9397b42d39e3b7bebed1e4047732e42c34",
+      "assertions": [
+        "expected.http_status",
+        "action.operation_id",
+        "expected.error_code"
+      ]
+    },
+    {
+      "id": "TST-DATA-IAM-001",
+      "status": "PASS",
+      "declared": 3,
+      "executed": 3,
+      "missing": [],
+      "sha256": "dc1e0c0a337788fc491f360f7c4f8ec813f15206abbf036fd1485dff5ad2796f",
+      "assertions": [
+        "expected.error_code",
+        "expected.database_assertions[0]",
+        "expected.no_state_changes[0]"
+      ]
+    },
+    {
+      "id": "TST-DATA-IAM-002",
+      "status": "PASS",
+      "declared": 3,
+      "executed": 3,
+      "missing": [],
+      "sha256": "fae47e69772eecb357cdd5705b819abbcc0127b39e54ca5c42cee9cd5f927322",
+      "assertions": [
+        "expected.error_code",
+        "expected.database_assertions[0]",
+        "expected.no_state_changes[0]"
+      ]
+    },
+    {
+      "id": "TST-DATA-IAM-003",
+      "status": "PASS",
+      "declared": 3,
+      "executed": 3,
+      "missing": [],
+      "sha256": "c31ceb61803e88718cef876022636c97016b30449c55d1dded98136aa045b80d",
+      "assertions": [
+        "expected.error_code",
+        "expected.database_assertions[0]",
+        "expected.no_state_changes[0]"
+      ]
+    },
+    {
+      "id": "TST-DATA-IAM-004",
+      "status": "PASS",
+      "declared": 3,
+      "executed": 3,
+      "missing": [],
+      "sha256": "6d460f927c97235a2c2bf809685143c82f7ee8de6aa8631d8f09d244be4e4900",
+      "assertions": [
+        "expected.error_code",
+        "expected.database_assertions[0]",
+        "expected.no_state_changes[0]"
+      ]
+    },
+    {
+      "id": "TST-DATA-IAM-005",
+      "status": "PASS",
+      "declared": 1,
+      "executed": 1,
+      "missing": [],
+      "sha256": "89a990b79f432497aefb846f4e27df9c269c3afe68bc3e1c809b7af45c4fb848",
+      "assertions": [
+        "expected.database_assertions[0]"
+      ]
+    },
+    {
+      "id": "TST-DATA-RESET-001",
+      "status": "PASS",
+      "declared": 3,
+      "executed": 3,
+      "missing": [],
+      "sha256": "ce0548ad59119dd5f850ddcc9cac92bdd885c784710da14f5733edcff25c3e9f",
+      "assertions": [
+        "expected.error_code",
+        "expected.database_assertions[0]",
+        "expected.no_state_changes[0]"
+      ]
+    },
+    {
+      "id": "TST-DATA-RESET-002",
+      "status": "PASS",
+      "declared": 10,
+      "executed": 10,
+      "missing": [],
+      "sha256": "d4cad130b6a4828c92761004ed31f58341eb85dcffee4ef0a94cc7cdcf85e7e1",
+      "assertions": [
+        "expected.database_assertions[0]",
+        "expected.database_assertions[1]",
+        "expected.database_assertions[2]",
+        "expected.database_assertions[3]",
+        "expected.database_assertions[4]",
+        "expected.database_assertions[5]",
+        "expected.database_assertions[6]",
+        "expected.audit_assertions[0]",
+        "expected.audit_assertions[1]",
+        "expected.audit_assertions[2]"
+      ]
+    },
+    {
+      "id": "TST-DATA-RESET-003",
+      "status": "PASS",
+      "declared": 1,
+      "executed": 1,
+      "missing": [],
+      "sha256": "2dc579422da2b4ebcbdc8fb434a9ecf5a2afb70abd13e599131afcdeeca90ea4",
+      "assertions": [
+        "expected.database_assertions[0]"
+      ]
+    },
+    {
+      "id": "TST-DATA-RESET-005",
+      "status": "PASS",
+      "declared": 2,
+      "executed": 2,
+      "missing": [],
+      "sha256": "86a993702e71f9a41b6df2995a6aa1c6eb5b4141ae26f8db5b7dfe2a7918566f",
+      "assertions": [
+        "expected.database_assertions[0]",
+        "expected.database_assertions[1]"
+      ]
+    },
+    {
+      "id": "TST-DEMO-DATA-001",
+      "status": "PASS",
+      "declared": 1,
+      "executed": 1,
+      "missing": [],
+      "sha256": "eeb6bd271b395e39fc4860c392f1d79ebb9a41d30d3eb7deb38975e62393269c",
+      "assertions": [
+        "expected.security_assertions[0]"
+      ]
+    },
+    {
+      "id": "TST-DEMO-ENV-001",
+      "status": "PASS",
+      "declared": 4,
+      "executed": 4,
+      "missing": [],
+      "sha256": "548202ae8a3f0bf0e85e8688ce2d8804cedd8f5ee7f0f0db0198167205f32576",
+      "assertions": [
+        "expected.states.services",
+        "expected.security_assertions[0]",
+        "expected.response_assertions.health_live",
+        "expected.response_assertions.health_ready"
+      ]
+    },
+    {
+      "id": "TST-DEMO-RESET-001",
+      "status": "PASS",
+      "declared": 10,
+      "executed": 10,
+      "missing": [],
+      "sha256": "2cc53e03473326919bd78f81e474bb965ec909eaa1ba5a3da6e7adc3b38480a2",
+      "assertions": [
+        "expected.http_status",
+        "action.operation_id",
+        "expected.states.reset",
+        "expected.states.runtime_status",
+        "expected.states.active_generation_id",
+        "expected.states.source_generation",
+        "expected.states.demo_clock",
+        "expected.database_assertions[0]",
+        "expected.database_assertions[1]",
+        "expected.database_assertions[2]"
+      ]
+    },
+    {
+      "id": "TST-DEMO-SEED-001",
+      "status": "PASS",
+      "declared": 4,
+      "executed": 4,
+      "missing": [],
+      "sha256": "01c27c1b5b2422d5f428a5edba9766528b037956f2875408af7b2c2f9c2f1749",
+      "assertions": [
+        "expected.database_assertions[0]",
+        "expected.database_assertions[1]",
+        "expected.database_assertions[2]",
+        "expected.database_assertions[3]"
+      ]
+    }
+  ],
+  "source_sha256": {
+    "validation.json": "5a6abd4fee1d3f1ddc24a41ee7909460491d7768d73a5b89abc30d1ab2fb22b2",
+    "first-contracts.log": "a8449b30af58c76f73ab1b6e76a40508f6289f27823cc556cc76760e03fb164d",
+    "second-contracts.log": "9224acd0c5e3eeaf42160a54fb99f8c133fed8ac2a40cee28caa615a294d0b35",
+    "cleanup.log": "73614cc0afed45d348122c38b7b6dc69acf0d4f6cf06a5b26f833af1a82debe0"
+  }
+}
